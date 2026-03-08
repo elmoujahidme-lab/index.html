@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Love Game</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family:Arial;
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+/* القلب الأول */
+
+.heart{
+font-size:120px;
+cursor:pointer;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%{transform:scale(1)}
+25%{transform:scale(1.2)}
+50%{transform:scale(1)}
+75%{transform:scale(1.15)}
+100%{transform:scale(1)}
+}
+
+/* النص */
+
+.message{
+font-size:35px;
+margin-top:20px;
+display:none;
+}
+
+/* الأزرار */
+
+.buttons{
+display:none;
+margin-top:30px;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:10px;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:white;
+position:absolute;
+}
+
+/* قلوب طائرة */
+
+.floating-heart{
+position:absolute;
+font-size:25px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-900px);opacity:0;}
+}
+
+/* نجوم */
+
+.star{
+position:absolute;
+color:white;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.3}
+50%{opacity:1}
+100%{opacity:0.3}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="heart" onclick="start()">❤️</div>
+
+<div class="message" id="question">
+هل تحبني ؟ ❤️
+</div>
+
+<div class="buttons" id="buttons">
+<button id="yes" onclick="love()">نعم</button>
+<button id="no">لا</button>
+</div>
+
+<div class="message" id="final">
+I LOVE YOU RYME ❤️ <br>
+HAPPY WOMEN'S DAY
+</div>
+
+<button onclick="restart()" id="restart" style="display:none">
+إعادة اللعبة
+</button>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_2d1a4dba77.mp3">
+</audio>
+
+<script>
+
+/* بداية اللعبة */
+
+function start(){
+
+document.querySelector(".heart").style.display="none"
+
+document.getElementById("question").style.display="block"
+
+document.getElementById("buttons").style.display="block"
+
+document.getElementById("music").play()
+
+createStars()
+
+}
+
+/* زر لا يهرب */
+
+let noButton=document.getElementById("no")
+
+noButton.addEventListener("mouseover",function(){
+
+let x=Math.random()*window.innerWidth*0.8
+let y=Math.random()*window.innerHeight*0.8
+
+noButton.style.left=x+"px"
+noButton.style.top=y+"px"
+
+})
+
+/* عند الضغط على نعم */
+
+function love(){
+
+document.getElementById("question").style.display="none"
+document.getElementById("buttons").style.display="none"
+
+document.getElementById("final").style.display="block"
+
+document.getElementById("restart").style.display="block"
+
+for(let i=0;i<60;i++){
+
+let heart=document.createElement("div")
+
+heart.className="floating-heart"
+
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"%"
+
+heart.style.top="80%"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{heart.remove()},6000)
+
+}
+
+}
+
+/* إعادة  */
+
+function restart(){
+
+location.reload()
+
+}
+
+/* نجوم */
+
+function createStars(){
+
+for(let i=0;i<40;i++){
+
+let star=document.createElement("div")
+
+star.className="star"
+
+star.innerHTML="❤️"
+
+star.style.left=Math.random()*100+"%"
+
+star.style.top=Math.random()*100+"%"
+
+document.body.appendChild(star)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
